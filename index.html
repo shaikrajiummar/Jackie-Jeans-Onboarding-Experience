@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Jackie Jeans — Perfect Fit Onboarding</title>
+  <meta name="description" content="Find denim that actually fits. Complete our interactive or AI voice quiz to discover your perfect Jackie Jeans size.">
+  
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Base Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Lucide Icons (loaded via CDN) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- Ambient background glow elements -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  
+  <div class="app-container" id="app-container">
+    
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="logo" id="app-logo">
+        <span class="logo-bold">JACKIE</span><span class="logo-light">JEANS</span>
+      </div>
+    </header>
+
+    <!-- MAIN CARD WRAPPER -->
+    <main class="card-wrapper">
+      
+      <!-- 1. INTRO SCREEN -->
+      <section id="screen-intro" class="screen active">
+        <div class="intro-visual">
+          <div class="jean-pocket-graphic">
+            <div class="stitch-line"></div>
+            <div class="pocket-tag">Jackie</div>
+          </div>
+        </div>
+        <h1 class="screen-title text-center">Find denim that actually fits.</h1>
+        <p class="screen-desc text-center">
+          Most people buy denim by guessing. We replace the guesswork with a smart, 2-minute Fit Quiz. Choose how you'd like to complete it:
+        </p>
+        
+        <div class="mode-selection">
+          <button class="btn btn-secondary btn-block" id="btn-load-saved" style="display: none; border-color: var(--brand-success); color: #a7f3d0; margin-bottom: 12px;">
+            <i data-lucide="sparkles" class="icon-left" style="color: var(--brand-success)"></i>
+            <span>Load Saved Profile</span>
+            <span class="btn-subtitle">Resume your previous fit session</span>
+          </button>
+
+          <button class="btn btn-primary btn-block" id="btn-start-manual">
+            <i data-lucide="sliders-horizontal" class="icon-left"></i>
+            <span>Interactive Fit Quiz</span>
+            <span class="btn-subtitle">Click and fill out on your screen</span>
+          </button>
+          
+          <div class="divider">
+            <span>OR</span>
+          </div>
+          
+          <button class="btn btn-voice btn-block" id="btn-start-voice">
+            <div class="voice-btn-content">
+              <i data-lucide="mic" class="icon-left pulse-icon"></i>
+              <span>AI Voice Stylist</span>
+              <span class="btn-subtitle">Talk voice-to-voice with Jackie</span>
+            </div>
+            <div class="glowing-border"></div>
+          </button>
+        </div>
+        
+        <div class="intro-footer text-center">
+          <p class="text-muted"><i data-lucide="shield-check" class="icon-inline"></i> Your fit data is used strictly for size recommendation.</p>
+        </div>
+      </section>
+
+      <!-- 2. MANUAL ONBOARDING SCREEN -->
+      <section id="screen-manual" class="screen">
+        <div class="quiz-header">
+          <button class="btn-back-nav" id="btn-manual-back-nav" aria-label="Go back">
+            <i data-lucide="chevron-left"></i>
+          </button>
+          <div class="progress-container">
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" id="manual-progress-fill"></div>
+            </div>
+            <span class="progress-label" id="manual-progress-text">Step 1 of 10</span>
+          </div>
+          <button class="btn-close-quiz" id="btn-manual-close" aria-label="Exit quiz">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        
+        <!-- DYNAMIC QUESTION CONTAINER -->
+        <div class="question-container" id="manual-question-container">
+          <!-- Injected by JavaScript -->
+        </div>
+
+        <!-- NAVIGATION ACTIONS -->
+        <div class="quiz-footer">
+          <button class="btn btn-secondary btn-nav-back" id="btn-manual-prev">Back</button>
+          <button class="btn btn-primary btn-nav-next" id="btn-manual-next">Next</button>
+        </div>
+      </section>
+
+      <!-- 3. AI VOICE ONBOARDING SCREEN -->
+      <section id="screen-voice" class="screen">
+        <div class="quiz-header">
+          <button class="btn-back-nav" id="btn-voice-back-nav" aria-label="Go back">
+            <i data-lucide="chevron-left"></i>
+          </button>
+          <div class="voice-title-container">
+            <div class="stylist-badge">
+              <span class="pulse-dot"></span>
+              <span>AI STYLIST ONLINE</span>
+            </div>
+          </div>
+          <button class="btn-close-quiz" id="btn-voice-close" aria-label="Exit quiz">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <div class="voice-body">
+          <!-- Waveform Visualizer -->
+          <div class="visualizer-container">
+            <div class="visualizer-waves" id="voice-waves">
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+            </div>
+            <div class="avatar-center" id="voice-avatar">
+              <i data-lucide="sparkles" class="ai-sparkle-icon"></i>
+            </div>
+          </div>
+
+          <div class="voice-status-text text-center" id="voice-status">
+            Initializing Jackie...
+          </div>
+
+          <!-- Captions / Conversation Screen -->
+          <div class="caption-container">
+            <div class="caption-wrapper">
+              <div class="chat-bubble bubble-ai" id="speech-bubble-ai">
+                <p>Hello! I'm Jackie. Let's find your perfect jeans fit. To start, what is your height?</p>
+              </div>
+              <div class="chat-bubble bubble-user" id="speech-bubble-user" style="display: none;">
+                <p id="user-transcript">...</p>
+                <button class="btn-edit-transcript" id="btn-edit-transcript" aria-label="Edit speech input" title="Correct what I said">
+                  <i data-lucide="edit-3"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Live Data Panel (Collapsed summary of what was collected so far) -->
+          <div class="live-data-panel">
+            <div class="live-data-header" id="live-data-toggle">
+              <span>View Fit Profile Progress</span>
+              <i data-lucide="chevron-down" id="live-data-chevron"></i>
+            </div>
+            <div class="live-data-content" id="live-data-content" style="display: none;">
+              <ul class="fit-profile-list" id="voice-fit-profile-summary">
+                <!-- Dynamically filled -->
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- VOICE CONTROLS -->
+        <div class="voice-footer">
+          <div class="voice-control-row">
+            <button class="btn-voice-control btn-voice-secondary" id="btn-voice-mute" aria-label="Toggle voice output" title="Mute voice synthesis">
+              <i data-lucide="volume-2"></i>
+            </button>
+            <button class="btn-voice-control btn-voice-primary" id="btn-voice-mic" aria-label="Start listening" title="Toggle microphone">
+              <i data-lucide="mic"></i>
+            </button>
+            <button class="btn-voice-control btn-voice-secondary" id="btn-voice-keyboard" aria-label="Switch to keyboard typing input" title="Type response">
+              <i data-lucide="keyboard"></i>
+            </button>
+          </div>
+          <div class="voice-footer-link text-center">
+            <a href="#" id="link-voice-to-manual">Switch to standard fit quiz</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. SUCCESS & REDIRECT SCREEN -->
+      <section id="screen-success" class="screen">
+        <div class="success-header text-center">
+          <div class="success-icon-wrap">
+            <i data-lucide="check-circle-2"></i>
+          </div>
+          <h1 class="screen-title">Fit Profile Created!</h1>
+          <p class="screen-desc">
+            We have calibrated your perfect fit and style profile.
+          </p>
+        </div>
+
+        <div class="fit-summary-card">
+          <h2 class="summary-title">Your Jackie Fit Profile</h2>
+          <div class="summary-grid" id="fit-summary-grid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="redirect-action text-center">
+          <p class="redirect-status" id="redirect-status">Redirecting to Jackie Jeans in 5 seconds...</p>
+          <div class="progress-bar-track success-redirect-bar">
+            <div class="progress-bar-fill" id="redirect-progress-fill"></div>
+          </div>
+          <button class="btn btn-primary btn-block" id="btn-manual-redirect">
+            <span>Continue to Jackie Jeans</span>
+            <i data-lucide="arrow-right" class="icon-right"></i>
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Speech edit manual input overlay modal -->
+  <div class="modal" id="edit-modal">
+    <div class="modal-content">
+      <h3>Correct your answer</h3>
+      <input type="text" id="edit-input" placeholder="Type what you meant to say..." class="form-input">
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="btn-cancel-edit">Cancel</button>
+        <button class="btn btn-primary" id="btn-save-edit">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Typing fallback input overlay modal for voice mode -->
+  <div class="modal" id="type-modal">
+    <div class="modal-content">
+      <h3 id="type-modal-title">Enter your answer</h3>
+      <div id="type-modal-options-container" class="type-modal-options"></div>
+      <input type="text" id="type-input" placeholder="Type your answer..." class="form-input">
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="btn-cancel-type">Cancel</button>
+        <button class="btn btn-primary" id="btn-submit-type">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Script File -->
+  <script src="app.js"></script>
+</body>
+</html>
